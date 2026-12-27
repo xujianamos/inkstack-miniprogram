@@ -36,9 +36,12 @@ npm run dev:weapp
 ## 构建与测试
 
 ```bash
-npm test            # vitest：markdown 解析、代码高亮、请求层、图片/链接工具
-npm run build:weapp # 输出到 dist/
+npm test               # vitest：markdown 解析、代码高亮、请求层、图片/链接工具、列表 hook
+npm run build:weapp    # 输出到 dist/
+npm run smoke:runtime  # 构建后在 Node 中冒烟检查 Taro 运行时能否正常初始化（需先 build）
 ```
+
+> 说明：Taro 4.3.3 的 `@tarojs/runtime/dist/bom/raf.js` 在微信小程序构建下会被 webpack ProvidePlugin 注入自引用导入，导致运行时抛 `Cannot access 'c' before initialization`。仓库通过 `patches/@tarojs+runtime+4.3.3.patch`（`postinstall` 自动执行 `patch-package`）应用了上游 4.4.0 的修复；升级 Taro 到包含该修复的版本后可删除补丁与 `patch-package` 依赖。
 
 ## 发布步骤
 

@@ -16,7 +16,9 @@
     "dev:weapp": "npm run build:weapp -- --watch",
     "build:h5": "taro build --type h5",
     "dev:h5": "npm run build:h5 -- --watch",
-    "test": "vitest run"
+    "test": "vitest run",
+    "postinstall": "patch-package",
+    "smoke:runtime": "node scripts/smoke-runtime.cjs"
   },
   "browserslist": [
     "defaults and fully supports es6-module",
@@ -65,6 +67,7 @@
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "lint-staged": "^16.1.2",
+    "patch-package": "^8.0.1",
     "postcss": "^8.5.6",
     "react-refresh": "^0.14.0",
     "sass": "^1.75.0",
