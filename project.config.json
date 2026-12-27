@@ -2,7 +2,7 @@
   "miniprogramRoot": "dist/",
   "projectname": "inkstack-miniprogram",
   "description": "墨栈博客微信小程序",
-  "appid": "wxd830539ce598f536",
+  "appid": "wx6ae30972f6418608",
   "setting": {
     "urlCheck": true,
     "es6": false,
@@ -33,5 +33,6 @@
     "ignore": [],
     "include": []
   },
-  "editorSetting": {}
+  "editorSetting": {},
+  "isGameTourist": false
 }
