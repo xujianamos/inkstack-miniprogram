@@ -80,7 +80,14 @@ function createCanvas() {
       }
     }
   };
-  return { pixels, rect, clearRect, polygon, clearCircle };
+  const circle = (cx, cy, r, color) => {
+    for (let y = Math.round(cy - r); y <= Math.round(cy + r); y++) {
+      for (let x = Math.round(cx - r); x <= Math.round(cx + r); x++) {
+        if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r) set(x, y, color);
+      }
+    }
+  };
+  return { pixels, rect, clearRect, polygon, clearCircle, circle };
 }
 
 function encodePng(pixels) {
@@ -139,12 +146,31 @@ function drawTag(color) {
   return c.pixels;
 }
 
+function drawMine(color) {
+  const c = createCanvas();
+  c.circle(40.5, 28, 13, color);
+  c.polygon(
+    [
+      [13, 71],
+      [19, 53],
+      [30, 45],
+      [51, 45],
+      [62, 53],
+      [68, 71],
+    ],
+    color,
+  );
+  return c.pixels;
+}
+
 mkdirSync("src/assets", { recursive: true });
 const icons = {
   "tab-home": drawHome(GRAY),
   "tab-home-active": drawHome(BLUE),
   "tab-tags": drawTag(GRAY),
   "tab-tags-active": drawTag(BLUE),
+  "tab-mine": drawMine(GRAY),
+  "tab-mine-active": drawMine(BLUE),
 };
 for (const [name, pixels] of Object.entries(icons)) {
   writeFileSync(`src/assets/${name}.png`, encodePng(pixels));

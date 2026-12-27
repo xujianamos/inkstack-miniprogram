@@ -7,3 +7,9 @@ export function formatDate(value: string | null | undefined): string {
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}年${month}月${day}日`;
 }
+
+export function maskPhone(phone: string): string {
+  const value = phone.trim();
+  if (value.length < 7) return value;
+  return `${value.slice(0, 3)}****${value.slice(-4)}`;
+}

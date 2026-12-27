@@ -4,6 +4,7 @@ export default defineAppConfig({
     "pages/tags/index",
     "pages/posts/index",
     "pages/post/index",
+    "pages/mine/index",
   ],
   window: {
     backgroundTextStyle: "light",
@@ -28,6 +29,12 @@ export default defineAppConfig({
         text: "标签",
         iconPath: "assets/tab-tags.png",
         selectedIconPath: "assets/tab-tags-active.png",
+      },
+      {
+        pagePath: "pages/mine/index",
+        text: "我的",
+        iconPath: "assets/tab-mine.png",
+        selectedIconPath: "assets/tab-mine-active.png",
       },
     ],
   },
