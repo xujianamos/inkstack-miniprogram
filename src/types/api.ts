@@ -59,3 +59,17 @@ export type ApiListResponse<T> = {
   data: T[];
   pagination: ApiPagination;
 };
+
+export type ApiUser = {
+  id: string;
+  name: string | null;
+  image: string | null;
+  phone: string | null;
+  role: "USER" | "ADMIN";
+};
+
+export type ApiLoginResult = {
+  token: string;
+  user: ApiUser;
+  isNew: boolean;
+};
