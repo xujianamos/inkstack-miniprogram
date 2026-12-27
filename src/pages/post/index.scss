@@ -1,0 +1,116 @@
+.post-page {
+  min-height: 100vh;
+  padding: 24px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.post-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0;
+  font-size: 28px;
+  color: #9ca3af;
+}
+
+.post-state-text {
+  margin-bottom: 24px;
+  color: #6b7280;
+}
+
+.post-retry {
+  font-size: 28px;
+  color: #1f6feb;
+}
+
+.post-article {
+  padding-bottom: 60px;
+}
+
+.post-title {
+  display: block;
+  font-size: 44px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.post-meta {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 24px;
+  color: #9ca3af;
+}
+
+.post-meta-item {
+  margin-left: 16px;
+}
+
+.post-author {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.post-author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  margin-right: 12px;
+  background-color: #e5e7eb;
+}
+
+.post-author-name {
+  font-size: 26px;
+  color: #4b5563;
+}
+
+.post-cover {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  border-radius: 16px;
+}
+
+.post-tags {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.post-tag {
+  margin-right: 16px;
+  margin-bottom: 12px;
+  padding: 6px 20px;
+  font-size: 24px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+}
+
+.post-bio {
+  margin-top: 32px;
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #f8fafc;
+}
+
+.post-bio-title {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 12px;
+}
+
+.post-bio-text {
+  font-size: 26px;
+  color: #4b5563;
+  line-height: 1.7;
+}
