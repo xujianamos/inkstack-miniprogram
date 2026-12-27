@@ -1,0 +1,33 @@
+.posts-page {
+  min-height: 100vh;
+  padding: 24px;
+  background-color: #f5f6f8;
+  box-sizing: border-box;
+}
+
+.posts-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0;
+  font-size: 28px;
+  color: #9ca3af;
+}
+
+.posts-state-text {
+  margin-bottom: 24px;
+  color: #6b7280;
+}
+
+.posts-retry {
+  font-size: 28px;
+  color: #1f6feb;
+}
+
+.posts-footer {
+  padding: 16px 0 40px;
+  text-align: center;
+  font-size: 24px;
+  color: #9ca3af;
+}
