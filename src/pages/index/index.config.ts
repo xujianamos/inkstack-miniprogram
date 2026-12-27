@@ -1,3 +1,4 @@
 export default definePageConfig({
-  navigationBarTitleText: '首页'
-})
+  navigationBarTitleText: "墨栈博客",
+  enablePullDownRefresh: true,
+});
