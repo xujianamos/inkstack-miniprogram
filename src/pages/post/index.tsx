@@ -7,10 +7,12 @@ import { ApiError } from "@/services/request";
 import type { ApiPostDetail } from "@/types/api";
 import { formatDate } from "@/utils/format";
 import { resolveImageUrl } from "@/utils/image-url";
+import { decodeParam } from "@/utils/params";
 import "./index.scss";
 
 export default function PostPage() {
-  const { slug = "" } = useRouter().params;
+  const { slug: rawSlug } = useRouter().params;
+  const slug = decodeParam(rawSlug) ?? "";
   const [post, setPost] = useState<ApiPostDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);

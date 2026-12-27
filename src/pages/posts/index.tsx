@@ -3,12 +3,13 @@ import { Text, View } from "@tarojs/components";
 import Taro, { useRouter } from "@tarojs/taro";
 import PostCard from "@/components/PostCard";
 import { usePostList } from "@/hooks/usePostList";
+import { decodeParam } from "@/utils/params";
 import "./index.scss";
 
 export default function PostsPage() {
   const { tag, search } = useRouter().params;
-  const normalizedTag = tag?.trim() || undefined;
-  const normalizedSearch = search?.trim() || undefined;
+  const normalizedTag = decodeParam(tag);
+  const normalizedSearch = decodeParam(search);
 
   const { items, pagination, loading, initialLoading, error, refresh, loadMore, retry } =
     usePostList({ tag: normalizedTag, search: normalizedSearch });

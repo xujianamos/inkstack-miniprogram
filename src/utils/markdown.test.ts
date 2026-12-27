@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseMarkdown } from "./markdown";
+import { hasInlineImage, parseMarkdown } from "./markdown";
 
 describe("parseMarkdown", () => {
   it("returns an empty array for blank input", () => {
@@ -140,6 +140,45 @@ describe("parseMarkdown", () => {
     if (callout.type !== "callout") return;
     expect(callout.variant).toBe("warning");
     expect(callout.blocks.map((b) => b.type)).toEqual(["paragraph", "list"]);
+  });
+
+  it("does not treat Callout tags inside fenced or inline code as callouts", () => {
+    const blocks = parseMarkdown(
+      [
+        "```md",
+        '<Callout type="info">',
+        "示例",
+        "</Callout>",
+        "```",
+        "",
+        "行内 `<Callout type=\"info\">x</Callout>` 代码",
+        "",
+        '<Callout type="success">',
+        "真实提示",
+        "</Callout>",
+      ].join("\n"),
+    );
+    expect(blocks.map((b) => b.type)).toEqual(["code", "paragraph", "callout"]);
+    const code = blocks[0];
+    if (code.type !== "code") return;
+    expect(code.language).toBe("md");
+    expect(code.code).toContain('<Callout type="info">');
+    expect(code.code).toContain("</Callout>");
+    const callout = blocks[2];
+    if (callout.type !== "callout") return;
+    expect(callout.variant).toBe("success");
+  });
+
+  it("detects inline images including images nested inside links", () => {
+    expect(
+      hasInlineImage([{ type: "text", text: "x", bold: false, italic: false, strike: false, code: false }]),
+    ).toBe(false);
+    expect(hasInlineImage([{ type: "image", src: "a", alt: "", title: "" }])).toBe(true);
+    expect(
+      hasInlineImage([
+        { type: "link", href: "/x", children: [{ type: "image", src: "a", alt: "", title: "" }] },
+      ]),
+    ).toBe(true);
   });
 
   it("degrades unknown callout types, unclosed callouts and unknown MDX components to text", () => {

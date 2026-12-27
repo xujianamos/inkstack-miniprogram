@@ -68,10 +68,11 @@ export function usePostList(query: PostListQuery = {}) {
   const retry = useCallback(() => {
     if (items.length === 0) {
       void fetchPage(1, "replace");
-    } else {
-      loadMore();
+      return;
     }
-  }, [items.length, fetchPage, loadMore]);
+    if (!pagination || pagination.page >= pagination.totalPages) return;
+    void fetchPage(pagination.page + 1, "append");
+  }, [items.length, pagination, fetchPage]);
 
   return {
     items,

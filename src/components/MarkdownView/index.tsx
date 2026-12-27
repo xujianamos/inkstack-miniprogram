@@ -5,7 +5,7 @@ import Taro from "@tarojs/taro";
 import { highlightCode } from "@/utils/code-highlight";
 import { getApiBase, resolveImageUrl } from "@/utils/image-url";
 import { extractInternalSlug } from "@/utils/link";
-import { parseMarkdown } from "@/utils/markdown";
+import { hasInlineImage, parseMarkdown } from "@/utils/markdown";
 import type { MdBlock, MdCalloutVariant, MdInline } from "@/utils/markdown";
 import "./index.scss";
 
@@ -72,8 +72,17 @@ export default function MarkdownView({ content }: { content: string }) {
         );
       }
       if (node.type === "link") {
+        const linkClass = "md-link";
+        const onClick = () => handleLink(node.href);
+        if (hasInlineImage(node.children)) {
+          return (
+            <View key={key} className={linkClass} onClick={onClick}>
+              {renderInlines(node.children, key)}
+            </View>
+          );
+        }
         return (
-          <Text key={key} className="md-link" onClick={() => handleLink(node.href)}>
+          <Text key={key} className={linkClass} onClick={onClick}>
             {renderInlines(node.children, key)}
           </Text>
         );
@@ -97,12 +106,21 @@ export default function MarkdownView({ content }: { content: string }) {
       const key = `${keyPrefix}-${index}`;
 
       switch (block.type) {
-        case "heading":
+        case "heading": {
+          const headingClass = `md-heading md-h${block.level}`;
+          if (hasInlineImage(block.inlines)) {
+            return (
+              <View key={key} className={headingClass}>
+                {renderInlines(block.inlines, key)}
+              </View>
+            );
+          }
           return (
-            <Text key={key} className={`md-heading md-h${block.level}`}>
+            <Text key={key} className={headingClass}>
               {renderInlines(block.inlines, key)}
             </Text>
           );
+        }
         case "paragraph":
           return (
             <View key={key} className="md-paragraph">
